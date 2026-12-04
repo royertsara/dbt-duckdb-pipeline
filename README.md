@@ -64,7 +64,7 @@ The badge at the top of this README links to the latest runs.
 
 ## 🦆 Query the published warehouse
 
-No clone required. [Install DuckDB](https://duckdb.org/docs/installation/) (`brew install duckdb`), then from a `duckdb` session:
+No clone required. [Install DuckDB](https://duckdb.org/docs/installation/), then from a `duckdb` session:
 
 ```sql
 INSTALL httpfs;
@@ -84,7 +84,7 @@ SELECT * FROM monthly_summary;
 
 Docs are generated with `dbt docs generate` and published to GitHub Pages:
 
-**→ [my_page]**
+**→ [royertsara.github.io/dbt-duckdb-pipeline/](https://royertsara.github.io/dbt-duckdb-pipeline/)**
 
 The site shows:
 
