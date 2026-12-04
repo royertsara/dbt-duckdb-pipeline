@@ -50,3 +50,19 @@ models:
         description: Location of the job posting (anywhere in the world)
       - name: postings
         description: Number of job postings in that location
+
+  - name: monthly_summary
+    description: Monthly summary of job postings per month;
+    config:
+      persist_docs:
+        relation: true
+        columns: true
+    columns:
+      - name: month
+        description: Year and month of the salary, truncated from search_date.
+      - name: total_postings
+        description: Total number of job postings in that month (summed from jobs_per_month)
+      - name: remote_postings
+        description: Number of job postings that are flagged remote in that month (summed from jobs_postings)
+      - name: pct_remote
+        description: Percentage of job postings that are flagged remote in that month
