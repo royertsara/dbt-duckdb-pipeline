@@ -1,0 +1,52 @@
+models:
+  - name: job_postings
+    description: cleaned job_postings;
+    config:
+      persist_docs:
+        relation: true
+        columns: true
+    columns:
+      - name: job_id
+        description: Unique identifier for the job posting
+      - name: job_title
+        description: Title of the job posting
+      - name: company_name
+        description: Name of the company posting the job
+      - name: job_location
+        description: Location of the job posting
+      - name: job_via
+        description: Source of the job posting (e.g., LinkedIn, Indeed)
+      - name: job_schedule_type
+        description: Type of job schedule (e.g., full-time, part-time)
+      - name: job_work_from_home
+        description: Whether the job is work from home or not
+      - name: search_date
+        description: Date when the job was searched
+      - name: search_term
+        description: Search term used to find the job posting
+  
+  - name: jobs_per_month
+    description: Number of job postings per month;
+    config:
+      persist_docs:
+        relation: true
+        columns: true
+    columns:
+      - name: month
+        description: Postings month, truncated from search_date.
+      - name: role
+        description: Search role based on search_term.
+      - name: postings  
+        description: Number of job postings in that month
+
+  - name: top_locations
+    description: Top 10 locations with the most job postings;
+    config:
+      persist_docs:
+        relation: true
+        columns: true
+    columns:
+      - name: job_location
+        description: Location of the job posting (anywhere in the world)
+      - name: postings
+        description: Number of job postings in that location
