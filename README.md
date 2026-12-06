@@ -1,5 +1,7 @@
 # Automated Job Postings Pipeline (v1) -dbt & DuckDB
 
+[![dbt build](https://github.com/royertsara/dbt-duckdb-pipeline/actions/workflows/dbt_build.yml/badge.svg)](https://github.com/royertsara/dbt-duckdb-pipeline/actions/workflows/dbt_build.yml)
+
 ![dbt-pipeline diagram](img/dbt_pipeline.png)
 
 A public dbt + DuckDB pipeline over ~692k real job postings, rebuilt and republished automatically on every push.
@@ -8,14 +10,14 @@ A public dbt + DuckDB pipeline over ~692k real job postings, rebuilt and republi
 - Publishes the docs site and the finished warehouse — open to anyone, no credentials
 - Runs itself on GitHub Actions: every push and every Monday
 
-> **v1 of this pipeline** — everything free and local-friendly: DuckDB as the warehouse, GitHub Actions as the scheduler. The end goal of v2 is to rebuild it on a could platefrom.
+> **v1 of this pipeline** — everything free and local-friendly: DuckDB as the warehouse, GitHub Actions as the scheduler. The end goal of v2 is to rebuild it on a could plateform.
 
 | What I Built | How I Implemented | Where to Look |
 | --- | --- | --- |
 | **dbt pipeline** | sources → cleaned model → insight marts | [`analytics/models/`](analytics/models/) |
-| **Data tests** | `unique` / `not_null` on every mart grain | [`schema.yml`](analytics/models/schema.yml) |
-| **Hosted dbt docs** | lineage, descriptions, column tests | [Live docs site](https://lukebarousse.github.io/dbt_Analytics_Engineering_Course/project1/) |
-| **Public CI** | build + test + publish on every push | [Actions workflow](https://github.com/lukebarousse/dbt_Analytics_Engineering_Course/actions/workflows/dbt_build.yml) |
+| **Data tests** |  On every mart  | [`schema.yml`](analytics/models/schema.yml) |
+| **Hosted dbt docs** | lineage, descriptions, column tests | [Live docs site](https://royertsara.github.io/dbt-duckdb-pipeline/) |
+| **Public CI** | build + test + publish on every push | [Actions workflow](https://github.com/royertsara/dbt-duckdb-pipeline/actions/workflows/dbt_build.yml) |
 | **Environments** | local `dev` vs CI `prod` targets | [`ci/profiles.yml`](ci/profiles.yml) |
 | **Published warehouse** | one `ATTACH`, queryable by anyone | [Query it](#query-the-published-warehouse) |
 
@@ -47,7 +49,7 @@ GitHub Actions runs the whole pipeline — no laptop required: [`.github/workflo
 
 | Trigger | What happens |
 | --- | --- |
-| Push to `main` | Full rebuild |
+| Push to `master` | Full rebuild |
 | Weekly (Monday) | Scheduled rebuild — pipeline stays fresh |
 | Manual (`workflow_dispatch`) | Run button in the Actions UI |
 
@@ -99,7 +101,7 @@ The site shows:
 ```bash
 uv sync
 uv run python scripts/download_data.py
-cd analytics && uv run dbt build
+cd analytics && uv run dbt build --profiles-dir ../ci
 ```
 
 Optional docs locally:

@@ -28,7 +28,7 @@ models:
         description: Search term used to find the job posting
   
   - name: jobs_per_month
-    description: Number of job postings per month;
+    description: Number of job postings per data role (Data Analyst, Data Engineer, Data Scientist) per month;
     config:
       persist_docs:
         relation: true
@@ -36,8 +36,10 @@ models:
     columns:
       - name: month
         description: Postings month, truncated from search_date.
+        data_tests:
+          - not_null
       - name: role
-        description: Search role based on search_term.
+        description: Search role based on search_term (Data Analyst, Data Engineer, Data Scientist).
       - name: postings  
         description: Number of job postings in that month
 
@@ -50,6 +52,8 @@ models:
     columns:
       - name: job_location
         description: Location of the job posting (anywhere in the world)
+        data_tests: 
+          - not_null
       - name: postings
         description: Number of job postings in that location
 
@@ -61,10 +65,10 @@ models:
         columns: true
     columns:
       - name: month
-        description: Year and month of the salary, truncated from search_date.
-        data_tests:
-          - unique
+        description: Year and month of the postings, truncated from search_date.
+        data_tests: 
           - not_null
+          - unique
       - name: total_postings
         description: Total number of job postings in that month (summed from jobs_per_month)
       - name: remote_postings

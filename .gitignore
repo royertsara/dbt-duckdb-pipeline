@@ -19,3 +19,6 @@ logs/
 
 # dbt generated files
 .user.yml
+
+# Additional dbt files to ignore
+/site
